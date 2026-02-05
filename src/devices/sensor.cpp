@@ -8,6 +8,8 @@ static SHT1x sht(PIN_SHT11_SDA, PIN_SHT11_SCL);
 void sensorInit(void) {
     pinMode(PIN_LIGHT_SENSOR, INPUT);
     pinMode(PIN_SOIL_SENSOR, INPUT);
+    pinMode(PIN_WATER_LEVEL_SENSOR, OUTPUT);
+    pinMode(GAS_SENSOR_PIN, OUTPUT);
 }
 
 int sensorReadLight(void) {
@@ -31,8 +33,14 @@ SHTData sensorReadSHT(void){
     return data;
 }
 
-int sensorWater(void){
+int sensorReadWater(void){
     int raw = analogRead(PIN_WATER_LEVEL_SENSOR);
     int percent = map(raw, 0, 409, 0, 100);
+    return constrain(percent, 0, 100);
+}
+
+int sensorReadGas(void){
+    int raw = analogRead(GAS_SENSOR_PIN);
+    int percent = map(raw, 0, 4095, 0, 100);
     return constrain(percent, 0, 100);
 }

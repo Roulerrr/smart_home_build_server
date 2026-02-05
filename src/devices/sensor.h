@@ -15,6 +15,6 @@ int sensorReadSoil(void);
 SHTData sensorReadSHT(void);
 
 int sensorReadWater(void);
-
+int sensorReadGas(void);
 
 #endif

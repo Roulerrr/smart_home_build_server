@@ -1,5 +1,13 @@
 #ifndef CONFIG_H
 #define CONFIG_H
+#include <Arduino.h>
+
+
+// WiFi & Server
+extern const char* WIFI_SSID;
+extern const char* WIFI_PASS;
+extern const char* WS_HOST;
+extern const uint16_t WS_PORT;
 
 // Sensor pins
 #define PIN_LIGHT_SENSOR 35
@@ -10,7 +18,7 @@
 #define PIN_SHT11_SDA 5
 #define PIN_SHT11_SCL 6
 #define PIN_WATER_LEVEL_SENSOR 32
-#define GAS_SENSOR_PIN 33
+#define GAS_SENSOR_PIN 12
 
 // Actuator
 #define RELAY_LAMP_CH1_PIN 25
@@ -18,12 +26,6 @@
 #define RELAY_FAN_CH3_PIN 27
 #define RELAY_CH4_PIN 14
 #define BUZZER_PIN 13
-
-// Wifi
-#define WIFI_SSID "OPPO"
-#define WIFI_PASSWORD "0825680994"
-
-
 
 // Threshold/hysteresis
 #define LIGHT_ON  30
@@ -33,6 +35,7 @@
 #define TEMP_ON 37
 #define TEMP_OFF 28
 #define WATER_MIN_LEVEL 20
-
+#define GAS_ON 30
+#define GAS_OFF 20
 
 #endif
