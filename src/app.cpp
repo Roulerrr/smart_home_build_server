@@ -31,6 +31,7 @@ void appInit() {
     // Create Token for MAC Arddress
     deviceToken = WiFi.macAddress();
     deviceToken.replace(":", "");
+    Serial.println("[Device] Token: " + deviceToken);
 
     // Setup Websocket
     webSocket.begin(WS_HOST, WS_PORT, "/");
@@ -54,6 +55,10 @@ void handleWebSocketEvent(WStype_t type, uint8_t * payload, size_t length){
             webSocket.sendTXT(authMsg);
             break;
         }
+
+        case WStype_DISCONNECTED:
+            Serial.println("[WS] Disconnected from server");
+            break;
 
         case WStype_TEXT:
             Serial.printf("[WS] Received %s\n", payload);
@@ -96,6 +101,8 @@ void appLoop() {
     SHTData sht = sensorReadSHT();
     int waterlevel = sensorReadWater();
     int gasleval = sensorReadGas();
+
+    // -- Logic Control
 
     if (!lightOn && light < LIGHT_ON && waterlevel >= WATER_MIN_LEVEL){
         RelayOn(1); // RELAY_LAMP_CH1_PIN
